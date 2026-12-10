@@ -2,9 +2,10 @@
 
 A small command-line Python application that retrieves todos from
 `https://jsonplaceholder.typicode.com/todos`. Its menu lets you view all tasks,
-retrieve an individual task by ID, or exit. Each displayed task includes its
-ID, title, and completion status. If a requested ID does not exist, the app
-displays a helpful message.
+retrieve an individual task by ID, search tasks by title, or exit. Task title
+search is case-insensitive. Each displayed task includes its ID, title, and
+completion status. If a requested ID does not exist, the app displays a helpful
+message.
 
 ## Install and run
 

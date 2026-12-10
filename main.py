@@ -21,6 +21,18 @@ def display_tasks(tasks: list[Task]) -> None:
         print(f"{task.id:>3}  {task.title:<{title_width}}  {status}")
 
 
+def search_tasks(tasks: list[Task], query: str) -> list[Task]:
+    normalized_query = query.strip().lower()
+    if not normalized_query:
+        return []
+
+    return [
+        task
+        for task in tasks
+        if normalized_query in task.title.lower()
+    ]
+
+
 def view_all_tasks() -> None:
     try:
         tasks = fetch_tasks()
@@ -56,23 +68,46 @@ def view_task_by_id() -> None:
     display_tasks([task])
 
 
+def search_tasks_by_title() -> None:
+    query = input("Enter a title to search for: ").strip()
+    if not query:
+        print("Please enter a search term.", file=sys.stderr)
+        return
+
+    try:
+        tasks = fetch_tasks()
+    except (requests.RequestException, ValueError) as error:
+        print(f"Unable to retrieve tasks: {error}", file=sys.stderr)
+        return
+
+    matches = search_tasks(tasks, query)
+    if not matches:
+        print(f"No tasks found matching \"{query}\".")
+        return
+
+    display_tasks(matches)
+
+
 def main() -> int:
     while True:
         print("\nTask Viewer")
         print("1. View all tasks")
         print("2. Retrieve one task by ID")
-        print("3. Exit")
-        choice = input("Choose an option (1-3): ").strip()
+        print("3. Search tasks by title")
+        print("4. Exit")
+        choice = input("Choose an option (1-4): ").strip()
 
         if choice == "1":
             view_all_tasks()
         elif choice == "2":
             view_task_by_id()
         elif choice == "3":
+            search_tasks_by_title()
+        elif choice == "4":
             print("Goodbye!")
             return 0
         else:
-            print("Invalid option. Please choose 1, 2, or 3.")
+            print("Invalid option. Please choose 1, 2, 3, or 4.")
 
 
 if __name__ == "__main__":
